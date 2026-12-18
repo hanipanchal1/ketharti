@@ -1,0 +1,124 @@
+import React, { useState } from "react";
+import Nav from "../componets/Nav";
+import P1 from '../assets/p1.avif'
+import P2 from '../assets/p2.avif'
+import P3 from '../assets/p3.jpeg'
+import P4 from '../assets/p4.avif'
+import H1 from '../assets/h1.avif'
+import H2 from '../assets/h2.avif'
+import H3 from '../assets/h3.avif'
+import H4 from '../assets/h4.avif'
+import H5 from '../assets/h5.avif'
+import H6 from '../assets/h6.jpeg'
+import B1 from '../assets/b1.webp'
+import B2 from '../assets/b2.jpg'
+import S1 from '../assets/s1.jpeg'
+import S2 from '../assets/s2.jpg'
+import S3 from '../assets/s3.jpg'
+import S4 from '../assets/s4.jpg'
+import A1 from '../assets/a1.webp'
+import A2 from '../assets/a2.jpg'
+import A3 from '../assets/a3.webp'
+import A4 from '../assets/a4.avif'
+
+import bg_gallery from "../assets/gallery-bg.jpg";
+
+const categories = [
+  "Everything",
+  "Packaging",
+  "Handicraft",
+  "Biodegradable",
+  "Spices",
+  "Agriculture",
+];
+
+const galleryItems = [
+  { id: 1, title: "Jute sacks and bags", category: "Packaging", image: P1 },
+  { id: 2, title: 'Box', category: 'Packaging', image: P2},
+  { id: 3, title: 'Corrugated roll ', category: 'Packaging', image: P3},
+  { id: 4, title: 'Cotton pouches', category: 'Packaging', image: P4},
+  { id: 5, title: 'Coiled grass baskets ', category: 'Handicraft', image: H1},
+  { id: 6, title: 'Coiled grass baskets ', category: 'Handicraft', image: H2},
+  { id: 7, title: 'Block-priend textiles ', category: 'Handicraft', image: H3},
+  { id: 8, title: 'Block-priend textiles ', category: 'Handicraft', image: H4},
+  { id: 9, title: 'Hammered brassware', category: 'Handicraft', image: H5},
+  { id: 10, title: 'Hammered brassware', category: 'Handicraft', image: H6},
+  { id: 11, title: 'Areca leaf plates ', category: 'Biodegradable', image: B1},
+  { id: 12, title: 'Bamboo straws ', category: 'Biodegradable', image: B2},
+  { id: 13, title: 'Turmeric powder ', category: 'Spices', image: S1},
+  { id: 14, title: 'Garam masala powder ', category: 'Spices', image: S2},
+  { id: 15, title: 'Red chilli powder ', category: 'Spices', image: S3},
+  { id: 16, title: 'Green cardamom ', category: 'Spices', image: S4},
+  { id: 17, title: 'Wheat', category: 'Agriculture', image: A1},
+  { id: 18, title: 'Rice', category: 'Agriculture', image: A2},
+  { id: 19, title: 'Chickpeas', category: 'Agriculture', image: A3},
+  { id: 20, title: 'Groundnuts', category: 'Agriculture', image: A4}
+];
+
+const Gallery = () => {
+  const [activeCategory, setActiveCategory] = useState("Everything");
+
+  const filteredItems =
+    activeCategory === "Everything"
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === activeCategory);
+
+  return (
+    <div>
+      <div
+      className="w-full h-166 bg-cover bg-center flex flex-col justify-between"
+      style={{
+        backgroundImage: `linear-gradient(to left, rgba(16, 29, 40, 0.55), rgba(16, 29, 40, 0.90)), url(${bg_gallery})`,
+      }}
+    >
+      <Nav />
+      <div className="px-20 text-white flex flex-col items-start gap-7 py-30">
+        <h1 className="text-8xl font-optima-regular">Gallery</h1>
+        <p className='text-[15px]'>A close look at the materials and produce we handle.</p>
+      </div>
+    </div>
+
+      <div className="border-b border-gray-200 px-6 md:px-20">
+        <ul className="flex flex-wrap gap-8">
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <li key={cat}>
+                <button
+                  onClick={() => setActiveCategory(cat)}
+                  className={`py-5 text-sm transition-colors font-optima cursor-pointer border-b-2 -mb-px ${
+                    isActive
+                      ? "border-[#c89d42] text-gray-900 font-semibold"
+                      : "border-transparent text-gray-500 hover:text-gray-900"
+                  }`}
+                >
+                  {cat}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="px-6 md:px-20 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredItems.map((item) => (
+          <div
+            key={item.id}
+            className="relative group rounded-2xl overflow-hidden aspect-4/3 bg-gray-100"
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div className="absolute inset-x-0 bottom-0 p-10 bg-linear-to-t from-[#091128]/85 via-[#091128]/25 to-transparent">
+              <p className="text-white text-sm font-medium">{item.title}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Gallery;
