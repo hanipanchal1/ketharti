@@ -35,8 +35,10 @@ const Nav = () => {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `px-4 py-1.5 rounded-full text-sm font-normal tracking-wide transition-all duration-200 border border-transparent hover:text-white hover:bg-[#e5be67]/10 hover:border-[#e5be67]/60 ${
-                    isActive ? "text-white" : "text-white/80"
+                  `px-4 py-1.5 rounded-full text-sm font-normal tracking-wide transition-all duration-200 border ${
+                    isActive
+                      ? "bg-[#e5be67]/15 text-white border-[#e5be67]/60 shadow-inner"
+                      : "text-white/80 border-transparent hover:text-white hover:bg-[#e5be67]/10 hover:border-[#e5be67]/60"
                   }`
                 }
               >

@@ -21,7 +21,7 @@ const App = () => {
         <Route path='/contact' element={<Contact/>}/>
         <Route path='/creatificate' element={<Creatificate/>}/>
       </Routes>
-      
+      <Footer/>
     </div>
   )
 }

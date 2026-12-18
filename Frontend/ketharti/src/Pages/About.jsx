@@ -57,7 +57,7 @@ const About = () => {
         </div>
       </div>
 
-      <div className="flex justify-center gap-80 font-serif ">
+      <div className="flex justify-center gap-80 font-serif mb-20">
         <div className="flex flex-col justify-center items-center gap-2">
           <h1 className='text-9xl text-[#04123d]'>5</h1>
           <p>product lines </p>
@@ -107,7 +107,7 @@ const About = () => {
               key={stage.step}
               className="border-t border-[#c89d42] pt-5 flex flex-col gap-3"
             >
-              <span className="text-3xl font-serif text-[#a88232]">
+              <span className="text-5xl font-serif text-[#a88232]">
                 {stage.step}
               </span>
               <h3 className="text-lg font-serif text-[#0a173d]">
