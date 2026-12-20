@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import Nav from '../componets/Nav'
 import product_bg from '../assets/product-bg.avif'
 import P0 from '../assets/Packaging.avif'
 import P1 from '../assets/p1.avif'
@@ -262,12 +261,11 @@ const Product = () => {
   return (
     <div>
       <div
-      className="w-full h-166 bg-cover bg-center flex flex-col justify-between"
+      className="w-full h-166 bg-cover bg-center flex flex-col justify-end"
       style={{
         backgroundImage: `linear-gradient(to left, rgba(16, 29, 40, 0.55), rgba(16, 29, 40, 0.90)), url(${product_bg})`,
       }}
     >
-      <Nav />
       <div className="px-20 text-white flex flex-col items-start gap-7 py-30 font-serif">
         <h1 className="text-8xl font-optima-regular">Our products</h1>
         <p className='text-[15px]'>Specifications, packing and minimum order are indicative. Your <br /> quotation confirms them</p>

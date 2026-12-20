@@ -1,17 +1,15 @@
 import React from "react";
-import Nav from "../componets/Nav";
 import cg_image from "../assets/contact-bg.avif";
 
 const Contact = () => {
   return (
     <div>
       <div
-        className="w-full h-166 bg-cover bg-center flex flex-col justify-between pb-24"
+        className="w-full h-166 bg-cover bg-center flex flex-col justify-end pb-24"
         style={{
           backgroundImage: `linear-gradient(to left, rgba(16, 29, 40, 0.55), rgba(16, 29, 40, 0.90)), url(${cg_image})`,
         }}
       >
-        <Nav />
         <div className="px-25 text-white flex flex-col items-start gap-7  mx-auto w-full">
           <h1 className="text-8xl font-optima-regular">Contact us</h1>
           <p className="text-[15px]">

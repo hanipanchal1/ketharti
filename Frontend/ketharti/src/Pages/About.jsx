@@ -1,6 +1,5 @@
 import React from 'react'
 import about_bg from '../assets/about-bg.avif'
-import Nav from "../componets/Nav";
 
 const orderStages = [
   {
@@ -34,12 +33,11 @@ const About = () => {
   return (
     <div>
       <div
-      className="w-full h-166 bg-cover bg-center flex flex-col justify-between"
+      className="w-full h-166 bg-cover bg-center flex flex-col justify-end"
       style={{
         backgroundImage: `linear-gradient(to left, rgba(16, 29, 40, 0.55), rgba(16, 29, 40, 0.90)), url(${about_bg})`,
       }}
     >
-      <Nav />
       <div className="px-20 text-white flex flex-col items-start gap-7 py-30">
         <h1 className="text-8xl font-optima-regular">About Ketharti Venture</h1>
         <p className='text-[15px]'>An export house based in india, working with makers, processors <br /> and growers.</p>

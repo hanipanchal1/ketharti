@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Nav from "../componets/Nav";
 import P1 from '../assets/p1.avif'
 import P2 from '../assets/p2.avif'
 import P3 from '../assets/p3.jpeg'
@@ -66,12 +65,11 @@ const Gallery = () => {
   return (
     <div>
       <div
-      className="w-full h-166 bg-cover bg-center flex flex-col justify-between"
+      className="w-full h-166 bg-cover bg-center flex flex-col justify-end"
       style={{
         backgroundImage: `linear-gradient(to left, rgba(16, 29, 40, 0.55), rgba(16, 29, 40, 0.90)), url(${bg_gallery})`,
       }}
     >
-      <Nav />
       <div className="px-20 text-white flex flex-col items-start gap-7 py-30">
         <h1 className="text-8xl font-optima-regular">Gallery</h1>
         <p className='text-[15px]'>A close look at the materials and produce we handle.</p>

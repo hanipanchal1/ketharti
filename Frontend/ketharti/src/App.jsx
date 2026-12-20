@@ -1,27 +1,31 @@
-import React from 'react'
 import { Route, Routes } from "react-router-dom";
+import '@fontsource/marcellus/latin-400.css'
+import '@fontsource-variable/hanken-grotesk/wght.css'
+import './kv-chrome.css'
 import Home from './Pages/Home'
 import Product from './Pages/Product';
 import Gallery from './Pages/Gallery';
 import About from './Pages/About';
 import Contact from './Pages/Contact';
 import Creatificate from './Pages/Creatificate';
-import Nav from './componets/Nav';
-import Footer from './componets/Footer';
+import Header from './components/Header.jsx';
+import Footer from './components/Footer.jsx';
 
 const App = () => {
   return (
     <div>
-    
+      <Header />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path='/product' element={<Product/>}/>
+        <Route path='/products' element={<Product/>}/>
         <Route path='/gallery' element={<Gallery/>}/>
         <Route path='/about' element={<About/>}/>
         <Route path='/contact' element={<Contact/>}/>
         <Route path='/creatificate' element={<Creatificate/>}/>
+        <Route path='/certificates' element={<Creatificate/>}/>
       </Routes>
-      <Footer/>
+      <Footer />
     </div>
   )
 }
