@@ -36,8 +36,8 @@
 .kv-chrome .btn:active { scale: .97; }
 
 /* brand mark */
-.kv-chrome .brand { display: inline-flex; align-items: center; gap: 12px; }
-.kv-chrome .brand .mark { width: 46px; height: 46px; }
+.kv-chrome .brand { display: flex; align-items: center; gap: 12px; line-height: 1; }
+.kv-chrome .brand .mark { display: block; width: 46px; height: 46px; flex-shrink: 0; }
 .kv-chrome .brand b { display: block; font: 700 1.55rem/1 var(--body); letter-spacing: -.02em; color: #fff; }
 .kv-chrome .brand small { display: block; font-size: .8rem; line-height: 1; letter-spacing: .34em; margin-top: 5px; color: var(--gold-light); }
 

@@ -1,8 +1,6 @@
 import React, { useState } from "react";
-import P1 from '../assets/p1.avif'
+import P1 from '../assets/p1.jpeg'
 import P2 from '../assets/p2.avif'
-import P3 from '../assets/p3.jpeg'
-import P4 from '../assets/p4.avif'
 import H1 from '../assets/h1.avif'
 import H2 from '../assets/h2.avif'
 import H3 from '../assets/h3.avif'
@@ -14,11 +12,17 @@ import B2 from '../assets/b2.jpg'
 import S1 from '../assets/s1.jpeg'
 import S2 from '../assets/s2.jpg'
 import S3 from '../assets/s3.jpg'
-import S4 from '../assets/s4.jpg'
+import S4 from '../assets/s4.avif'
+import S5 from '../assets/s5.jpg'
+import S6 from '../assets/s6.jpg'
+import S7 from '../assets/s7.avif'
 import A1 from '../assets/a1.webp'
 import A2 from '../assets/a2.jpg'
 import A3 from '../assets/a3.webp'
 import A4 from '../assets/a4.avif'
+import A5 from '../assets/a5.avif'
+import A6 from '../assets/a6.webp'
+import A7 from '../assets/a7.avif'
 
 import bg_gallery from "../assets/gallery-bg.jpg";
 
@@ -33,25 +37,29 @@ const categories = [
 
 const galleryItems = [
   { id: 1, title: "Jute sacks and bags", category: "Packaging", image: P1 },
-  { id: 2, title: 'Box', category: 'Packaging', image: P2},
-  { id: 3, title: 'Corrugated roll ', category: 'Packaging', image: P3},
-  { id: 4, title: 'Cotton pouches', category: 'Packaging', image: P4},
-  { id: 5, title: 'Coiled grass baskets ', category: 'Handicraft', image: H1},
-  { id: 6, title: 'Coiled grass baskets ', category: 'Handicraft', image: H2},
-  { id: 7, title: 'Block-priend textiles ', category: 'Handicraft', image: H3},
-  { id: 8, title: 'Block-priend textiles ', category: 'Handicraft', image: H4},
-  { id: 9, title: 'Hammered brassware', category: 'Handicraft', image: H5},
-  { id: 10, title: 'Hammered brassware', category: 'Handicraft', image: H6},
-  { id: 11, title: 'Areca leaf plates ', category: 'Biodegradable', image: B1},
-  { id: 12, title: 'Bamboo straws ', category: 'Biodegradable', image: B2},
-  { id: 13, title: 'Turmeric powder ', category: 'Spices', image: S1},
-  { id: 14, title: 'Garam masala powder ', category: 'Spices', image: S2},
-  { id: 15, title: 'Red chilli powder ', category: 'Spices', image: S3},
-  { id: 16, title: 'Green cardamom ', category: 'Spices', image: S4},
-  { id: 17, title: 'Wheat', category: 'Agriculture', image: A1},
-  { id: 18, title: 'Rice', category: 'Agriculture', image: A2},
-  { id: 19, title: 'Chickpeas', category: 'Agriculture', image: A3},
-  { id: 20, title: 'Groundnuts', category: 'Agriculture', image: A4}
+  { id: 2, title: 'Corrugated rolls & Box', category: 'Packaging', image: P2},
+  { id: 3, title: 'Coiled grass baskets ', category: 'Handicraft', image: H1},
+  { id: 4, title: 'Coiled grass baskets ', category: 'Handicraft', image: H2},
+  { id: 5, title: 'Block-priend textiles ', category: 'Handicraft', image: H3},
+  { id: 6, title: 'Block-priend textiles ', category: 'Handicraft', image: H4},
+  { id: 7, title: 'Hammered brassware', category: 'Handicraft', image: H5},
+  { id: 8, title: 'Hammered brassware', category: 'Handicraft', image: H6},
+  { id: 9, title: 'Areca leaf plates ', category: 'Biodegradable', image: B1},
+  { id: 10, title: 'Compostable Bag', category: 'Biodegradable', image: B2},
+  { id: 11, title: 'Turmeric powder ', category: 'Spices', image: S1},
+  { id: 12, title: 'Garam masala powder ', category: 'Spices', image: S2},
+  { id: 13, title: 'Red chilli powder ', category: 'Spices', image: S3},
+  { id: 14, title: 'Onion', category: 'Spices', image: S4},
+  { id: 15, title: 'Onion powder', category: 'Spices', image: S5},
+  { id: 16, title: 'Garlic powder', category: 'Spices', image: S6},
+  { id: 17, title: 'Cumin', category: 'Spices', image: S7},
+  { id: 19, title: 'Wheat', category: 'Agriculture', image: A1},
+  { id: 20, title: 'Rice', category: 'Agriculture', image: A2},
+  { id: 21, title: 'Groundnuts', category: 'Agriculture', image: A4},
+  { id: 22, title: 'Pearl Millet', category: 'Agriculture', image: A5},
+  { id: 23, title: 'Pulse', category: 'Agriculture', image: A6},
+  { id: 24, title: 'Corn', category: 'Agriculture', image: A7},
+  { id: 25, title: 'Chickpeas', category: 'Agriculture', image: A3},
 ];
 
 const Gallery = () => {

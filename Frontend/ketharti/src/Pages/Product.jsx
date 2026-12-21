@@ -2,10 +2,8 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import product_bg from '../assets/product-bg.avif'
 import P0 from '../assets/Packaging.avif'
-import P1 from '../assets/p1.avif'
+import P1 from '../assets/p1.jpeg'
 import P2 from '../assets/p2.avif'
-import P3 from '../assets/p3.jpeg'
-import P4 from '../assets/p4.avif'
 import H0 from '../assets/Handicraft.avif'
 import H1 from '../assets/h1.avif'
 import H2 from '../assets/h2.avif'
@@ -21,12 +19,18 @@ import S0 from '../assets/Spices.avif'
 import S1 from '../assets/s1.jpeg'
 import S2 from '../assets/s2.jpg'
 import S3 from '../assets/s3.jpg'
-import S4 from '../assets/s4.jpg'
+import S4 from '../assets/s4.avif'
+import S5 from '../assets/s5.jpg'
+import S6 from '../assets/s6.jpg'
+import S7 from '../assets/s7.avif'
 import A0 from '../assets/Agriculture.avif'
 import A1 from '../assets/a1.webp'
 import A2 from '../assets/a2.jpg'
 import A3 from '../assets/a3.webp'
 import A4 from '../assets/a4.avif'
+import A5 from '../assets/a5.avif'
+import A6 from '../assets/a6.webp'
+import A7 from '../assets/a7.avif'
 
 const categories = [
   "All lines",
@@ -47,35 +51,19 @@ const productSections = [
       {
         id: 1,
         title: "Jute sacks and bags",
-        desc: "Plain or printed hessian for produce, coffee and retail.",
+        desc: "Durable plain or custom-printed hessian sacks ideal for produce, coffee, and retail packaging.",
         packing: "Bales of 500",
         moq: "5,000 pieces",
         image: P1,
       },
       {
         id: 2,
-        title: "Corrugated rolls",
-        desc: "Two-ply flute rolls for wrapping and void protection.",
+        title: "Corrugated rolls & Box",
+        desc: "Heavy-duty two-ply flute rolls and sturdy boxes engineered for wrapping, cushioning, and transit protection.",
         packing: "Wrapped rolls",
         moq: "1 x 20 ft container",
         image: P2,
       },
-      {
-        id: 3,
-        title: "Cotton pouches",
-        desc: "Drawstring pouches in natural or bleached cotton.",
-        packing: "Cartons of 1,000",
-        moq: "3,000 pieces",
-        image: P4,
-      },
-      {
-        id: 4,
-        title: "Corrugated rolls",
-        desc: "Two-ply flute rolls for wrapping and void protection.",
-        packing: "Wrapped rolls",
-        moq: "1 x 20 ft container",
-        image: P3,
-      }, 
     ],
   },
   {
@@ -87,7 +75,7 @@ const productSections = [
       {
         id: 1,
         title: "Coiled grass baskets",
-        desc: "Storage and table baskets with dyed band patterns.",
+        desc: "Handwoven natural grass storage and table baskets accented with traditional dyed band patterns.",
         packing: "Nested in cartons",
         moq: "500 pieces",
         image: H1,
@@ -95,7 +83,7 @@ const productSections = [
       {
         id: 2,
         title: "Coiled grass baskets",
-        desc: "Storage and table baskets with dyed band patterns.",
+        desc: "Artisanal coiled grass utility baskets crafted for home organization and eco-friendly decor.",
         packing: "Nested in cartons",
         moq: "700 pieces",
         image: H2,
@@ -103,7 +91,7 @@ const productSections = [
       {
         id: 3,
         title: "Block-printed textiles",
-        desc: "Hand-stamped cotton by the matre or as table line.",
+        desc: "Hand-stamped cotton fabric sold by the metre or finished as table linen with natural dyes.",
         packing: "Rolled, poly-lined",
         moq: "1,000 metres",
         image: H3,
@@ -111,7 +99,7 @@ const productSections = [
       {
         id: 4,
         title: "Block-printed textiles",
-        desc: "Hand-stamped cotton by the matre or as table line.",
+        desc: "Traditional woodblock-printed cotton textiles featuring crisp artisan motifs and breathable weave.",
         packing: "Rolled, poly-lined",
         moq: "1,200 metres",
         image: H4,
@@ -119,7 +107,7 @@ const productSections = [
       {
         id: 5,
         title: "Hammered brassware",
-        desc: "Bowls, trays and vessles with a hand-beaten finish.",
+        desc: "Hand-beaten brass bowls, trays, and vessels finished with a warm, textured artisanal sheen.",
         packing: "Individually boxed",
         moq: "300 pieces",
         image: H5,
@@ -127,7 +115,7 @@ const productSections = [
       {
         id: 6,
         title: "Hammered brassware",
-        desc: "Bowls, trays and vessles with a hand-beaten finish.",
+        desc: "Export-grade hammered brass servingware and decor pieces crafted by skilled Indian metalworkers.",
         packing: "Individually boxed",
         moq: "3,000 pieces",
         image: H6,
@@ -143,26 +131,18 @@ const productSections = [
       {
         id: 1,
         title: "Areca leaf plates",
-        desc: "Pressed from fallen palm sheaths, round and square.",
+        desc: "Sturdy, compostable round and square plates heat-pressed from naturally fallen palm sheaths.",
         packing: "Shrink packs of 25",
         moq: "20,000 pieces",
         image: B1,
       },
       {
         id: 2,
-        title: "Bamboo straws",
-        desc: "Cut, cleaned and cured straws in set lengths.",
+        title: "Compostable Bag",
+        desc: "Plant-based biodegradable carry and packaging bags designed to break down cleanly without plastic residue.",
         packing: "Boxes of 100",
         moq: "10,000 pieces",
         image: B2,
-      },
-      {
-        id: 3,
-        title: "Cotton carry bags",
-        desc: "Reusable shopping bags, printed to order.",
-        packing: "Cartons of 250",
-        moq: "3,000 pieces",
-        image: B3,
       },
     ],
   },
@@ -175,7 +155,7 @@ const productSections = [
       {
         id: 1,
         title: "Turmeric powder",
-        desc: "Finely ground, with curcumin level stated per lot.",
+        desc: "Vibrant, finely ground turmeric powder with lab-tested curcumin levels stated for every export lot.",
         packing: "25 kg lined bags",
         moq: "1 tonne",
         image: S1,
@@ -183,7 +163,7 @@ const productSections = [
       {
         id: 2,
         title: "Red chilli powder",
-        desc: "Mild to hot grades, matched to your sample.",
+        desc: "Richly coloured red chilli powder available from mild to high-heat grades, matched to your sample.",
         packing: "25 kg lined bags",
         moq: "1 tonne",
         image: S3,
@@ -191,18 +171,42 @@ const productSections = [
       {
         id: 3,
         title: "Garam masala powder",
-        desc: "Machine-cleaned whole seed from Gujarat growing belts.",
+        desc: "Aromatic blended spice mix roasted and ground from whole Indian spices for authentic flavour.",
         packing: "25 or 50 kg bags",
         moq: "1 tonne",
         image: S2,
       },
       {
         id: 4,
-        title: "Green cardamom",
-        desc: "Graded by pod size and colour.",
+        title: "Onion",
+        desc: "Fresh, firm red and white export-grade onions graded by bulb size, cured, and packed for sea transit.",
         packing: "5 kg vacuum packs",
         moq: "200 kg",
         image: S4,
+      },
+      {
+        id: 5,
+        title: "Onion powder",
+        desc: "Dehydrated, finely milled onion powder offering concentrated savoury aroma and long shelf stability.",
+        packing: "5 kg vacuum packs",
+        moq: "200 kg",
+        image: S5,
+      },
+      {
+        id: 6,
+        title: "Garlic powder",
+        desc: "Pure dehydrated garlic powder ground from selected cloves for consistent flavour in food manufacturing.",
+        packing: "5 kg vacuum packs",
+        moq: "200 kg",
+        image: S6,
+      },
+      {
+        id: 7,
+        title: "Cumin",
+        desc: "Machine-cleaned, aromatic whole cumin seeds sourced from Gujarat growing belts with high oil content.",
+        packing: "5 kg vacuum packs",
+        moq: "200 kg",
+        image: S7,
       },
     ],
   },
@@ -215,7 +219,7 @@ const productSections = [
       {
         id: 1,
         title: "Wheat",
-        desc: "Milling wheat, cleaned and moisture-checked.",
+        desc: "Clean, moisture-checked milling and food-grade wheat sourced directly from major Indian grain belts.",
         packing: "50 kg bags or bulk",
         moq: "1 x 20 ft container",
         image: A1,
@@ -223,26 +227,50 @@ const productSections = [
       {
         id: 2,
         title: "Rice",
-        desc: "Long-grain basmati and non-basmati varieties.",
+        desc: "Aromatic long-grain basmati and versatile non-basmati rice varieties, sortex-cleaned and graded.",
         packing: "5 to 50 kg bags",
         moq: "1 x 20 ft container",
         image: A2,
       },
       {
         id: 3,
-        title: "Chickpeas",
-        desc: "Kabuli and desi types, sized by count.",
-        packing: "25 or 50 kg bags",
-        moq: "5 tonnes",
-        image: A3,
-      },
-      {
-        id: 4,
         title: "Groundnuts",
-        desc: "Java and bold kernels, hand-picked and selected.",
+        desc: "Hand-picked Java and bold groundnut kernels selected for uniform count, low moisture, and crispness.",
         packing: "25 or 50 kg bags",
         moq: "5 tonnes",
         image: A4,
+      },
+      {
+        id: 4,
+        title: "Pulse",
+        desc: "Cleaned, whole and split Indian pulses graded for uniform size, cooking quality, and export purity.",
+        packing: "25 or 50 kg bags",
+        moq: "5 tonnes",
+        image: A6,
+      },
+      {
+        id: 5,
+        title: "Corn",
+        desc: "Sun-dried yellow and white maize kernels machine-cleaned and moisture-checked for feed or food use.",
+        packing: "25 or 50 kg bags",
+        moq: "5 tonnes",
+        image: A7,
+      },
+      {
+        id: 6,
+        title: "Pearl Millet",
+        desc: "Nutrient-rich, machine-cleaned pearl millet (bajra) grains packed to preserve freshness in bulk transit.",
+        packing: "25 or 50 kg bags",
+        moq: "5 tonnes",
+        image: A5,
+      },
+      {
+        id: 7,
+        title: "Chickpeas",
+        desc: "Bold, uniform Kabuli and Desi chickpeas sorted for size, colour, and clean export specifications.",
+        packing: "25 or 50 kg bags",
+        moq: "5 tonnes",
+        image: A3,
       },
     ],
   },
@@ -340,18 +368,6 @@ const Product = () => {
               <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">
                 {item.desc}
               </p>
-            </div>
-
-            <div className="mt-5">
-              <div className="flex justify-between py-2.5 border-t border-gray-100 text-xs">
-                <span className="text-gray-400">Packing</span>
-                <span className="font-semibold text-[#0a173d]">{item.packing}</span>
-              </div>
-              <div className="flex justify-between py-2.5 border-t border-b border-gray-100 text-xs">
-                <span className="text-gray-400">Minimum order</span>
-                <span className="font-semibold text-[#0a173d]">{item.moq}</span>
-              </div>
-
               <button
                 onClick={() => navigate("/contact")}
                 className="mt-4 pb-1 text-xs font-semibold text-[#0a173d] border-b border-[#c89d42] hover:text-[#c89d42] transition cursor-pointer"
@@ -405,18 +421,6 @@ const Product = () => {
                   <span className="text-gray-400">Product line</span>
                   <span className="font-semibold text-[#0a173d]">
                     {quickViewItem.productLine}
-                  </span>
-                </div>
-                <div className="flex justify-between py-3 border-t border-gray-100 text-xs">
-                  <span className="text-gray-400">Packing</span>
-                  <span className="font-semibold text-[#0a173d]">
-                    {quickViewItem.packing}
-                  </span>
-                </div>
-                <div className="flex justify-between py-3 border-t border-b border-gray-100 text-xs">
-                  <span className="text-gray-400">Minimum order</span>
-                  <span className="font-semibold text-[#0a173d]">
-                    {quickViewItem.moq}
                   </span>
                 </div>
               </div>
