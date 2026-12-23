@@ -1,6 +1,8 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import product_bg from '../assets/product-bg.avif'
+import PageHead from '../components/PageHead.jsx'
+import heroProducts from '../assets/hero-products.jpg'
+import { lenis } from '../fx.js'
 import P0 from '../assets/Packaging.avif'
 import P1 from '../assets/p1.jpeg'
 import P2 from '../assets/p2.avif'
@@ -35,10 +37,10 @@ import A7 from '../assets/a7.avif'
 const categories = [
   "All lines",
   "Packaging",
-  "Handicraft",
-  "Biodegradable",
   "Spices",
   "Agriculture",
+  "Biodegradable",
+  "Handicraft",
 ];
 
 const productSections = [
@@ -281,6 +283,21 @@ const Product = () => {
   const [activeCategory, setActiveCategory] = useState("All lines");
   const [quickViewItem, setQuickViewItem] = useState(null);
 
+  useEffect(() => {
+    const id = requestAnimationFrame(() => lenis?.resize());
+    return () => cancelAnimationFrame(id);
+  }, [activeCategory]);
+
+  useEffect(() => {
+    if (!quickViewItem) return;
+    lenis?.stop();
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+      lenis?.start();
+    };
+  }, [quickViewItem]);
+
   const visibleSections =
     activeCategory === "All lines"
       ? productSections
@@ -288,27 +305,23 @@ const Product = () => {
 
   return (
     <div>
-      <div
-      className="w-full h-166 bg-cover bg-center flex flex-col justify-end"
-      style={{
-        backgroundImage: `linear-gradient(to left, rgba(16, 29, 40, 0.55), rgba(16, 29, 40, 0.90)), url(${product_bg})`,
-      }}
-    >
-      <div className="px-20 text-white flex flex-col items-start gap-7 py-30 font-serif">
-        <h1 className="text-8xl font-optima-regular">Our products</h1>
-        <p className='text-[15px]'>Specifications, packing and minimum order are indicative. Your <br /> quotation confirms them</p>
-      </div>
-    </div>
+      <PageHead
+        standalone
+        src={heroProducts}
+        title="Our products"
+        text="Specifications, packing and minimum order are indicative. Your quotation confirms them."
+      />
 
-      <div className="border-b border-gray-200 px-6 md:px-20">
-        <ul className="flex flex-wrap gap-8">
+      {/* Category Tabs */}
+      <div className="border-b border-gray-200 px-4 sm:px-10 md:px-20">
+        <ul className="flex overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap gap-6 sm:gap-8">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
-              <li key={cat}>
+              <li key={cat} className="shrink-0">
                 <button
                   onClick={() => setActiveCategory(cat)}
-                  className={`py-5 text-sm transition-colors font-optima cursor-pointer border-b-2 -mb-px ${
+                  className={`py-4 sm:py-5 text-xs sm:text-sm whitespace-nowrap transition-colors font-optima cursor-pointer border-b-2 ${
                     isActive
                       ? "border-[#c89d42] text-gray-900 font-semibold"
                       : "border-transparent text-gray-500 hover:text-gray-900"
@@ -322,86 +335,95 @@ const Product = () => {
         </ul>
       </div>
 
-<div className="px-6 md:px-20 py-12 flex flex-col gap-16">
-  {visibleSections.map((section) => (
-    <section key={section.category}>
-      
-      <div className="relative h-85 rounded-4xl mb-8">
-        <img
-          src={section.bannerImage}
-          alt={section.heading}
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-[#060d1c]/95 via-[#060d1c]/40 to-transparent flex flex-col justify-end p-8">
-          <h2 className="text-3xl font-serif text-white">{section.heading}</h2>
-          <p className="text-xs text-white/80 mt-2 max-w-xl">
-            {section.subtitle}
-          </p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {section.items.map((item) => (
-          <div
-            key={item.id}
-            className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col justify-between"
-          >
-            <div>
-              <div className="relative group rounded-xl overflow-hidden aspect-square mb-4 bg-gray-100">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <button
-                  type="button"
-                  onClick={() =>
-                    setQuickViewItem({ ...item, productLine: section.heading })
-                  }
-                  className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/95 text-[#0a173d] text-xs font-medium px-5 py-2.5 rounded-full shadow-md hover:bg-white cursor-pointer whitespace-nowrap"
-                >
-                  Quick view
-                </button>
+      {/* Product Sections */}
+      <div className="px-4 sm:px-10 md:px-20 py-8 sm:py-12 flex flex-col gap-10 sm:gap-16">
+        {visibleSections.map((section) => (
+          <section key={section.category}>
+            <div className="relative h-52 sm:h-64 md:h-85 rounded-2xl md:rounded-4xl overflow-hidden mb-6 md:mb-8">
+              <img
+                src={section.bannerImage}
+                alt={section.heading}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-[#060d1c]/95 via-[#060d1c]/40 to-transparent flex flex-col justify-end p-5 sm:p-6 md:p-8">
+                <h2 className="text-2xl sm:text-3xl font-serif text-white">
+                  {section.heading}
+                </h2>
+                <p className="text-xs sm:text-sm text-white/80 mt-1.5 sm:mt-2 max-w-xl">
+                  {section.subtitle}
+                </p>
               </div>
-
-              <h3 className="text-xl font-serif text-[#0a173d]">{item.title}</h3>
-              <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">
-                {item.desc}
-              </p>
-              <button
-                onClick={() => navigate("/contact")}
-                className="mt-4 pb-1 text-xs font-semibold text-[#0a173d] border-b border-[#c89d42] hover:text-[#c89d42] transition cursor-pointer"
-              >
-                Enquire about this
-              </button>
             </div>
-          </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+              {section.items.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white border border-gray-200 rounded-2xl p-4 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative group rounded-xl overflow-hidden aspect-square mb-4 bg-gray-100">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setQuickViewItem({
+                            ...item,
+                            productLine: section.heading,
+                          })
+                        }
+                        className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200 absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 bg-white/95 text-[#0a173d] text-xs font-medium px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-md hover:bg-white cursor-pointer whitespace-nowrap"
+                      >
+                        Quick view
+                      </button>
+                    </div>
+
+                    <h3 className="text-lg sm:text-xl font-serif text-[#0a173d]">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">
+                      {item.desc}
+                    </p>
+                    <button
+                      onClick={() => navigate("/contact")}
+                      className="mt-4 pb-1 text-xs font-semibold text-[#0a173d] border-b border-[#c89d42] hover:text-[#c89d42] transition cursor-pointer"
+                    >
+                      Enquire about this
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         ))}
       </div>
-    </section>
-  ))}
-</div>
 
+      {/* Quick View Modal */}
       {quickViewItem && (
         <div
           onClick={() => setQuickViewItem(null)}
-          className="fixed inset-0 z-50 bg-[#060d1c]/55 backdrop-blur-md flex justify-end items-center p-4 md:p-6"
+          data-lenis-prevent
+          className="fixed inset-0 z-50 bg-[#060d1c]/55 backdrop-blur-md flex justify-center md:justify-end items-center p-4 md:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto p-5 shadow-2xl flex flex-col justify-between relative"
+            className="bg-white rounded-2xl sm:rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto p-4 sm:p-5 shadow-2xl flex flex-col justify-between relative"
           >
             <button
               type="button"
               onClick={() => setQuickViewItem(null)}
               aria-label="Close quick view"
-              className="absolute top-7 right-7 z-10 w-8 h-8 rounded-full bg-white/90 text-[#0a173d] flex items-center justify-center shadow hover:bg-white cursor-pointer"
+              className="absolute top-5 right-5 sm:top-7 sm:right-7 z-10 w-8 h-8 rounded-full bg-white/90 text-[#0a173d] flex items-center justify-center shadow hover:bg-white cursor-pointer"
             >
               ✕
             </button>
 
             <div>
-              <div className="rounded-2xl overflow-hidden aspect-4/3 bg-gray-100 mb-5">
+              <div className="rounded-xl sm:rounded-2xl overflow-hidden aspect-4/3 bg-gray-100 mb-4 sm:mb-5">
                 <img
                   src={quickViewItem.image}
                   alt={quickViewItem.title}
@@ -409,7 +431,7 @@ const Product = () => {
                 />
               </div>
 
-              <h3 className="text-3xl font-serif text-[#0a173d]">
+              <h3 className="text-2xl sm:text-3xl font-serif text-[#0a173d]">
                 {quickViewItem.title}
               </h3>
               <p className="text-xs text-gray-500 mt-2 leading-relaxed">
@@ -432,16 +454,15 @@ const Product = () => {
                 setQuickViewItem(null);
                 navigate("/contact");
               }}
-              className="mt-6 w-fit px-6 py-3 rounded-full bg-[#0a173d] text-white text-xs font-medium hover:bg-[#132559] transition cursor-pointer"
+              className="mt-6 w-full sm:w-fit px-6 py-3 rounded-full bg-[#0a173d] text-white text-xs font-medium hover:bg-[#132559] transition cursor-pointer"
             >
               Enquire about this
             </button>
           </div>
         </div>
       )}
-
     </div>
-  )
+  );
 }
 
 export default Product

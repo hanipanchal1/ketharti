@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { lenis } from "../fx.js";
 import P1 from '../assets/p1.jpeg'
 import P2 from '../assets/p2.avif'
 import H1 from '../assets/h1.avif'
@@ -24,15 +25,16 @@ import A5 from '../assets/a5.avif'
 import A6 from '../assets/a6.webp'
 import A7 from '../assets/a7.avif'
 
-import bg_gallery from "../assets/gallery-bg.jpg";
+import PageHead from "../components/PageHead.jsx";
+import heroGallery from "../assets/hero-gallery.jpg";
 
 const categories = [
   "Everything",
   "Packaging",
-  "Handicraft",
-  "Biodegradable",
   "Spices",
   "Agriculture",
+  "Biodegradable",
+  "Handicraft",
 ];
 
 const galleryItems = [
@@ -65,6 +67,11 @@ const galleryItems = [
 const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState("Everything");
 
+  useEffect(() => {
+    const id = requestAnimationFrame(() => lenis?.resize());
+    return () => cancelAnimationFrame(id);
+  }, [activeCategory]);
+
   const filteredItems =
     activeCategory === "Everything"
       ? galleryItems
@@ -72,17 +79,12 @@ const Gallery = () => {
 
   return (
     <div>
-      <div
-      className="w-full h-166 bg-cover bg-center flex flex-col justify-end"
-      style={{
-        backgroundImage: `linear-gradient(to left, rgba(16, 29, 40, 0.55), rgba(16, 29, 40, 0.90)), url(${bg_gallery})`,
-      }}
-    >
-      <div className="px-20 text-white flex flex-col items-start gap-7 py-30">
-        <h1 className="text-8xl font-optima-regular">Gallery</h1>
-        <p className='text-[15px]'>A close look at the materials and produce we handle.</p>
-      </div>
-    </div>
+      <PageHead
+        standalone
+        src={heroGallery}
+        title="Gallery"
+        text="A close look at the materials and produce we handle."
+      />
 
       <div className="border-b border-gray-200 px-6 md:px-20">
         <ul className="flex flex-wrap gap-8">

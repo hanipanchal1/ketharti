@@ -1,7 +1,9 @@
 import { Route, Routes } from "react-router-dom";
 import '@fontsource/marcellus/latin-400.css'
 import '@fontsource-variable/hanken-grotesk/wght.css'
+import 'lenis/dist/lenis.css'
 import './kv-chrome.css'
+import SmoothScroll from './components/SmoothScroll.jsx'
 import Home from './Pages/Home'
 import Product from './Pages/Product';
 import Gallery from './Pages/Gallery';
@@ -14,6 +16,7 @@ import Footer from './components/Footer.jsx';
 const App = () => {
   return (
     <div>
+      <SmoothScroll />
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />

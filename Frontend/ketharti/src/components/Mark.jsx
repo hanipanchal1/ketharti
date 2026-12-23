@@ -19,7 +19,7 @@ export function Brand() {
   return (
     <span className="brand">
       <Mark />
-      <span><b>Ketharti</b><small>Venture</small></span>
+      <span><b>Ketharti</b><small>Ventures Pvt. Ltd.</small></span>
     </span>
   )
 }

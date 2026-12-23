@@ -1,1 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Bodoni+Moda+SC:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200&family=Pinyon+Script&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --font-signature: "Great Vibes", cursive;
+}
+
+/* Global Lenis luxury scroll progress indicator */
+.kv-scroll-progress {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  background: linear-gradient(90deg, #c9983f 0%, #f3d788 55%, #ecca74 100%);
+  box-shadow: 0 0 10px rgba(236, 202, 116, 0.35);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Let Lenis own smooth scrolling without native CSS scroll-behavior conflict */
+html.lenis,
+html.lenis body {
+  scroll-behavior: auto !important;
+}

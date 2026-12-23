@@ -38,8 +38,8 @@
 /* brand mark */
 .kv-chrome .brand { display: flex; align-items: center; gap: 12px; line-height: 1; }
 .kv-chrome .brand .mark { display: block; width: 46px; height: 46px; flex-shrink: 0; }
-.kv-chrome .brand b { display: block; font: 700 1.55rem/1 var(--body); letter-spacing: -.02em; color: #fff; }
-.kv-chrome .brand small { display: block; font-size: .8rem; line-height: 1; letter-spacing: .34em; margin-top: 5px; color: var(--gold-light); }
+.kv-chrome .brand b { display: block; font: 700 1.55rem/1 var(--body); letter-spacing: .05em; color: #fff; }
+.kv-chrome .brand small { display: block; font-size: .5rem; line-height: 1; letter-spacing: .28em; margin-top: 5px; color: var(--gold-light); }
 
 /* header */
 .kv-chrome.header { position: fixed; inset: env(safe-area-inset-top, 0px) 0 auto; z-index: 40; color: #fff; background: none; border: 0; padding: 14px clamp(10px, 2.5vw, 32px); transition: transform .5s; }

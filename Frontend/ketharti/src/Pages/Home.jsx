@@ -72,7 +72,6 @@ export default function Home() {
   const names = categories.flatMap((c) => c.products.map((p) => p.name))
   return (
     <div ref={root} className="kv-page">
-        <div className="progress" />
         <section className="hero">
           <Hero3D progress={progress} hover={hover} />
           <div className="wrap hero-copy">

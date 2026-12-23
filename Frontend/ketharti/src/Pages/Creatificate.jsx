@@ -49,7 +49,6 @@ export default function Creatificate() {
 
   return (
     <div ref={root} className="kv-page">
-        <div className="progress" />
         <PageHead image="brass" title="Certificates" text="Registrations behind our exports, and the documents that travel with a shipment." />
         <section className="section stone">
           <div className="wrap">
