@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { lenis } from "../fx.js";
-import P1 from '../assets/p1.jpeg'
-import P2 from '../assets/p2.avif'
+import P1 from '../assets/prod-p1.jpg'
+import P2 from '../assets/prod-p2.jpg'
 import H1 from '../assets/h1.avif'
 import H2 from '../assets/h2.avif'
 import H3 from '../assets/h3.avif'
 import H4 from '../assets/h4.avif'
 import H5 from '../assets/h5.avif'
 import H6 from '../assets/h6.jpeg'
-import B1 from '../assets/b1.webp'
+import B1 from '../assets/prod-b1.jpg'
 import B2 from '../assets/b2.jpg'
 import S1 from '../assets/s1.jpeg'
 import S2 from '../assets/s2.jpg'

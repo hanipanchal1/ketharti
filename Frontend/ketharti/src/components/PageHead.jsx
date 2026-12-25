@@ -18,6 +18,7 @@ export default function PageHead({
   standalone = false,
   className = '',
   style,
+  children,
 }) {
   const sectionRef = useRef(null)
   const resolvedSrc = src ?? img(image)
@@ -84,6 +85,7 @@ export default function PageHead({
       <div className="wrap">
         <h1>{title}</h1>
         <p>{text}</p>
+        {children}
       </div>
     </section>
   )

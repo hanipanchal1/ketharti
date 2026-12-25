@@ -4,8 +4,8 @@ import PageHead from '../components/PageHead.jsx'
 import heroProducts from '../assets/hero-products.jpg'
 import { lenis } from '../fx.js'
 import P0 from '../assets/Packaging.avif'
-import P1 from '../assets/p1.jpeg'
-import P2 from '../assets/p2.avif'
+import P1 from '../assets/prod-p1.jpg'
+import P2 from '../assets/prod-p2.jpg'
 import H0 from '../assets/Handicraft.avif'
 import H1 from '../assets/h1.avif'
 import H2 from '../assets/h2.avif'
@@ -14,7 +14,7 @@ import H4 from '../assets/h4.avif'
 import H5 from '../assets/h5.avif'
 import H6 from '../assets/h6.jpeg'
 import B0 from '../assets/Biodegradable.jpg'
-import B1 from '../assets/b1.webp'
+import B1 from '../assets/prod-b1.jpg'
 import B2 from '../assets/b2.jpg'
 import B3 from '../assets/b3.avif'
 import S0 from '../assets/Spices.avif'
@@ -314,7 +314,7 @@ const Product = () => {
 
       {/* Category Tabs */}
       <div className="border-b border-gray-200 px-4 sm:px-10 md:px-20">
-        <ul className="flex overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap gap-6 sm:gap-8">
+        <ul className="flex overflow-x-auto overflow-y-hidden scrollbar-none sm:flex-wrap gap-6 sm:gap-8">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (

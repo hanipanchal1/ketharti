@@ -86,7 +86,7 @@ const About = () => {
       <section className="py-12 sm:py-16 md:py-20 px-6 sm:px-10 md:px-25 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center font-serif">
         <div className="rounded-t-xl overflow-hidden w-full max-w-md mx-auto lg:mx-0">
           <img
-            className="w-full h-80 sm:h-[440px] lg:h-[520px] object-cover"
+            className="w-full h-80 sm:h-110 lg:h-130 object-cover"
             src={about1}
             alt="Ketharti Venture sourcing"
           />
