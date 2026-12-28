@@ -14,6 +14,7 @@ import {
 import Hero3D from "../components/Hero3D.jsx";
 import { Brand } from "../components/Mark.jsx";
 import { calm, lenis } from "../fx.js";
+import { useSeo } from "../hooks/useSeo.js";
 import "./auth.css";
 
 const Register = () => {
@@ -31,6 +32,13 @@ const Register = () => {
   const [shaking, setShaking] = useState(false);
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
+
+  useSeo({
+    title: "Register | Ketharti Venture",
+    description: "Create an account for the Ketharti Ventures trade portal.",
+    path: "/register",
+    noindex: true,
+  });
 
   // Lock page to a single viewport with zero scrollbar while on /register
   useEffect(() => {

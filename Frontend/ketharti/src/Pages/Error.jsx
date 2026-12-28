@@ -1,18 +1,17 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import PageHead from "../components/PageHead.jsx";
 import error from "../assets/error1.jpeg";
+import { useSeo } from "../hooks/useSeo.js";
 
 const Error = () => {
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const prev = document.title;
-    document.title = "404 - Page Not Found | Ketharti Venture";
-    return () => {
-      document.title = prev;
-    };
-  }, []);
+  useSeo({
+    title: "404 - Page Not Found | Ketharti Venture",
+    description: "The requested page could not be found.",
+    path: "/404",
+    noindex: true,
+  });
 
   return (
     <PageHead

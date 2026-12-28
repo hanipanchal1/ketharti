@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import PageHead from '../components/PageHead.jsx'
 import heroProducts from '../assets/hero-products.jpg'
 import { lenis } from '../fx.js'
+import { useSeo } from '../hooks/useSeo.js'
 import P0 from '../assets/Packaging.avif'
 import P1 from '../assets/prod-p1.jpg'
 import P2 from '../assets/prod-p2.jpg'
@@ -282,6 +283,13 @@ const Product = () => {
   const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState("All lines");
   const [quickViewItem, setQuickViewItem] = useState(null);
+
+  useSeo({
+    title: 'Products | Ketharti Venture',
+    description:
+      'Explore export-grade Indian packaging material, handicrafts, biodegradable tableware, spices, and agricultural products.',
+    path: '/products',
+  });
 
   useEffect(() => {
     const id = requestAnimationFrame(() => lenis?.resize());

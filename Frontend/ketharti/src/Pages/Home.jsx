@@ -13,12 +13,20 @@ import Faq from '../components/Faq.jsx'
 import { SLOTS } from '../data/heroSlots.js'
 import { calm, pageMotion, refreshTriggers, resetScroll, startSmooth } from '../fx.js'
 import { categories, documents, faqs, img } from '../data/site.js'
+import { useSeo } from '../hooks/useSeo.js'
 
 const Btn = ({ to, kind, children }) => <Link to={to} className={`btn ${kind}`}><span>{children}</span></Link>
 const statement = 'From the spice fields of Gujarat to workshops across India, we gather what the country makes well, check it, pack it for the sea and send it to your port.'
 
 export default function Home() {
   const root = useRef(), progress = useRef(0), hover = useRef(-1)
+
+  useSeo({
+    title: 'Ketharti Venture | Indian Exporters of Spices, Agro & Packaging',
+    description:
+      'Ketharti Ventures Pvt. Ltd. exports Indian spices, agricultural produce, handicrafts, biodegradable ware, and packaging materials worldwide.',
+    path: '/',
+  })
 
   useLayoutEffect(() => {
     const stopSmooth = startSmooth()
@@ -32,13 +40,8 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
-    const prev = document.title
-    document.title = 'Ketharti Venture'
     const stopRefresh = refreshTriggers()
-    return () => {
-      stopRefresh()
-      document.title = prev
-    }
+    return stopRefresh
   }, [])
 
   useLayoutEffect(() => {

@@ -2,6 +2,7 @@ import React from "react";
 import PageHead from "../components/PageHead.jsx";
 import heroAbout from "../assets/hero-about.jpg";
 import about1 from "../assets/about-1.avif";
+import { useSeo } from "../hooks/useSeo.js";
 
 const missionPillars = [
   {
@@ -73,6 +74,12 @@ const shippingLines = [
 ];
 
 const About = () => {
+  useSeo({
+    title: "About Us | Ketharti Venture",
+    description:
+      "Learn about Ketharti Ventures Pvt. Ltd., an India-based export house connecting global buyers with verified suppliers and growers.",
+    path: "/about",
+  });
   return (
     <div>
       <PageHead

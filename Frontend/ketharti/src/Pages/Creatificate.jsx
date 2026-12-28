@@ -9,12 +9,20 @@ import PageHead from '../components/PageHead.jsx'
 import Mark from '../components/Mark.jsx'
 import { certificates, documents } from '../data/site.js'
 import { calm, lenis, pageMotion, refreshTriggers, resetScroll, startSmooth } from '../fx.js'
+import { useSeo } from '../hooks/useSeo.js'
 
 const url = (file) => `${import.meta.env.BASE_URL}${file}`
 
 export default function Creatificate() {
   const root = useRef(), dialog = useRef()
   const [open, setOpen] = useState(null)
+
+  useSeo({
+    title: 'Certificates | Ketharti Venture',
+    description:
+      'Export registrations, licences, and standard shipping documents behind Ketharti Ventures Pvt. Ltd.',
+    path: '/certificates',
+  })
 
   useLayoutEffect(() => {
     const stopSmooth = startSmooth()
@@ -28,13 +36,8 @@ export default function Creatificate() {
   }, [])
 
   useEffect(() => {
-    const prev = document.title
-    document.title = 'Certificates | Ketharti Venture'
     const stopRefresh = refreshTriggers()
-    return () => {
-      stopRefresh()
-      document.title = prev
-    }
+    return stopRefresh
   }, [])
 
   useLayoutEffect(() => {

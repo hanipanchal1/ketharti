@@ -4,6 +4,7 @@ import heroContact from "../assets/hero-contact.jpg";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import { FaLinkedinIn } from "react-icons/fa";
 import { lenis } from "../fx.js";
+import { useSeo } from "../hooks/useSeo.js";
 
 const productOptionsByCategory = {
   packaging: ["Jute sacks and bags", "Corrugated rolls & Box"],
@@ -63,6 +64,13 @@ const Contact = () => {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedProductName, setSelectedProductName] = useState("");
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+
+  useSeo({
+    title: "Contact Us | Ketharti Venture",
+    description:
+      "Request an export quotation from Ketharti Ventures Pvt. Ltd. Share your product, quantity, and destination port.",
+    path: "/contact",
+  });
 
   useEffect(() => {
     const id = requestAnimationFrame(() => lenis?.resize());

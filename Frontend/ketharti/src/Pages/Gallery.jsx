@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { lenis } from "../fx.js";
+import { useSeo } from "../hooks/useSeo.js";
 import P1 from '../assets/prod-p1.jpg'
 import P2 from '../assets/prod-p2.jpg'
 import H1 from '../assets/h1.avif'
@@ -66,6 +67,13 @@ const galleryItems = [
 
 const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState("Everything");
+
+  useSeo({
+    title: "Gallery | Ketharti Venture",
+    description:
+      "A closer look at the packaging, handicrafts, biodegradable ware, spices, and agricultural produce exported by Ketharti Venture.",
+    path: "/gallery",
+  });
 
   useEffect(() => {
     const id = requestAnimationFrame(() => lenis?.resize());

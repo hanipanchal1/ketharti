@@ -16,6 +16,8 @@ import Error from "./Pages/Error.jsx";
 import Register from "./Pages/Register.jsx";
 import Login from "./Pages/Login.jsx";
 import ForgotPass from "./Pages/ForgotPass.jsx";
+import Blog from "./Pages/Blog.jsx";
+import DetailBlog from "./Pages/DetailBlog.jsx";
 
 const MainLayout = () => (
   <>
@@ -39,6 +41,9 @@ const App = () => {
           <Route path="/contact" element={<Contact />} />
           <Route path="/creatificate" element={<Creatificate />} />
           <Route path="/certificates" element={<Creatificate />} />
+          <Route path='/blog' element={<Blog/>}/>
+          <Route path="/blog/detail/:id" element={<DetailBlog />} />
+          <Route path="/blog/detail" element={<DetailBlog />} />
         </Route>
 
         <Route path="/login" element={<Login />} />
