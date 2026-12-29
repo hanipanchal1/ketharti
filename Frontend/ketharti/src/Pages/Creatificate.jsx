@@ -8,36 +8,30 @@ import '../kv-pages.css'
 import PageHead from '../components/PageHead.jsx'
 import Mark from '../components/Mark.jsx'
 import { certificates, documents } from '../data/site.js'
-import { calm, lenis, pageMotion, refreshTriggers, resetScroll, startSmooth } from '../fx.js'
+import { calm, lenis, pageMotion, refreshTriggers } from '../fx.js'
 import { useSeo } from '../hooks/useSeo.js'
 
 const url = (file) => `${import.meta.env.BASE_URL}${file}`
 
 export default function Creatificate() {
-  const root = useRef(), dialog = useRef()
+  const root = useRef()
+  const dialog = useRef()
   const [open, setOpen] = useState(null)
 
   useSeo({
-    title: 'Certificates | Ketharti Venture',
+    title: 'Certificates | Ketharti Ventures Pvt. Ltd.',
     description:
-      'Export registrations, licences, and standard shipping documents behind Ketharti Ventures Pvt. Ltd.',
+      'Registrations behind our exports, and the documents that travel with a shipment.',
     path: '/certificates',
   })
 
   useLayoutEffect(() => {
-    const stopSmooth = startSmooth()
-    const stopScroll = resetScroll()
     const stopMotion = pageMotion(root.current)
-    return () => {
-      stopMotion()
-      stopScroll()
-      stopSmooth()
-    }
+    return stopMotion
   }, [])
 
   useEffect(() => {
-    const stopRefresh = refreshTriggers()
-    return stopRefresh
+    return refreshTriggers()
   }, [])
 
   useLayoutEffect(() => {
@@ -52,58 +46,63 @@ export default function Creatificate() {
 
   return (
     <div ref={root} className="kv-page">
-        <PageHead image="brass" title="Certificates" text="Registrations behind our exports, and the documents that travel with a shipment." />
-        <section className="section stone">
-          <div className="wrap">
-            <div className="head">
-              <h2>Registrations and licences</h2>
-              <p>Need a copy for your supplier file? Ask us and we will send it with your quotation.</p>
-            </div>
-            <ul className="certs">
-              {certificates.map((c) => (
-                <li key={c.id} className="cert">
-                  <div className="sheet-card tilt">
-                    {c.file ? (
-                      <button onClick={() => view(c)} aria-label={`View ${c.name}`}><img src={url(c.file)} alt={c.name} loading="lazy" /></button>
-                    ) : (
-                      <div className="blank">
-                        <Mark />
-                        <b>{c.short}</b>
-                        <i /><i /><i />
-                        <small>Copy not yet uploaded</small>
-                      </div>
-                    )}
-                  </div>
-                  <h3>{c.name}</h3>
-                  <p className="issuer">{c.issuer}</p>
-                  <p>{c.about}</p>
-                  {c.number && <p className="number">No. {c.number}</p>}
-                  <Link className="text-link" to="/contact">Request a copy</Link>
-                </li>
-              ))}
-            </ul>
+      <PageHead image="brass" title="Certificates" text="Registrations behind our exports, and the documents that travel with a shipment." />
+      <section className="section stone">
+        <div className="wrap">
+          <div className="head">
+            <h2>Registrations and licences</h2>
+            <p>Need a copy for your supplier file? Ask us and we will send it with your quotation.</p>
           </div>
-        </section>
-        <section className="section navy">
-          <div className="wrap split top">
-            <div>
-              <h2>With every shipment</h2>
-              <p>The documents usually needed for export. What applies depends on your product and country.</p>
-            </div>
-            <ul className="docrows">
-              {documents.map(([t, d]) => <li key={t} className="docrow"><h3>{t}</h3><p>{d}</p></li>)}
-            </ul>
+          <ul className="certs">
+            {certificates.map((c) => (
+              <li key={c.id} className="cert">
+                <div className="sheet-card tilt">
+                  {c.file ? (
+                    <button onClick={() => view(c)} aria-label={`View ${c.name}`}><img src={url(c.file)} alt={c.name} loading="lazy" /></button>
+                  ) : (
+                    <div className="blank">
+                      <Mark />
+                      <b>{c.short}</b>
+                      <i /><i /><i />
+                      <small>Copy not yet uploaded</small>
+                    </div>
+                  )}
+                </div>
+                <h3>{c.name}</h3>
+                <p className="issuer">{c.issuer}</p>
+                <p>{c.about}</p>
+                {c.number && <p className="number">No. {c.number}</p>}
+                <Link className="text-link" to="/contact">Request a copy</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="section navy">
+        <div className="wrap split top">
+          <div>
+            <h2>With every shipment</h2>
+            <p>The documents usually needed for export. What applies depends on your product and country.</p>
           </div>
-        </section>
-        <dialog ref={dialog} className="lightbox" data-lenis-prevent onClose={() => { setOpen(null); lenis?.start() }}
-          onClick={(e) => e.target === dialog.current && dialog.current.close()}>
-          {open && (
-            <>
-              <img src={url(open.file)} alt={open.name} style={{ objectFit: 'contain' }} />
-              <div><p>{open.name}</p><button onClick={() => dialog.current.close()}>Close</button></div>
-            </>
-          )}
-        </dialog>
+          <ul className="docrows">
+            {documents.map(([t, d]) => <li key={t} className="docrow"><h3>{t}</h3><p>{d}</p></li>)}
+          </ul>
+        </div>
+      </section>
+      <dialog
+        ref={dialog}
+        className="lightbox"
+        data-lenis-prevent
+        onClose={() => { setOpen(null); lenis?.start() }}
+        onClick={(e) => e.target === dialog.current && dialog.current.close()}
+      >
+        {open && (
+          <>
+            <img src={url(open.file)} alt={open.name} style={{ objectFit: 'contain' }} />
+            <div><p>{open.name}</p><button onClick={() => dialog.current.close()}>Close</button></div>
+          </>
+        )}
+      </dialog>
     </div>
   )
 }

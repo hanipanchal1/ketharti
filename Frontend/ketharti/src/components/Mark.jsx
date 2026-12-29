@@ -1,4 +1,5 @@
 import { MARK_TILES, MARK_VIEWBOX } from '../data/mark.js'
+import Logo from './Logo.jsx'
 
 export default function Mark({ className = '' }) {
   return (
@@ -15,11 +16,6 @@ export default function Mark({ className = '' }) {
   )
 }
 
-export function Brand() {
-  return (
-    <span className="brand">
-      <Mark />
-      <span><b>Ketharti</b><small>Ventures Pvt. Ltd.</small></span>
-    </span>
-  )
+export function Brand(props) {
+  return <Logo {...props} />
 }

@@ -16,7 +16,7 @@ import { categories, documents, faqs, img } from '../data/site.js'
 import { useSeo } from '../hooks/useSeo.js'
 
 const Btn = ({ to, kind, children }) => <Link to={to} className={`btn ${kind}`}><span>{children}</span></Link>
-const statement = 'From the spice fields of Gujarat to workshops across India, we gather what the country makes well, check it, pack it for the sea and send it to your port.'
+const statement = "From the heart of Bharat to markets around the world, we source, verify, package and deliver India's finest products through reliable global logistics."
 
 export default function Home() {
   const root = useRef(), progress = useRef(0), hover = useRef(-1)
@@ -78,13 +78,13 @@ export default function Home() {
         <section className="hero">
           <Hero3D progress={progress} hover={hover} />
           <div className="wrap hero-copy">
-            <h1>Indian goods, prepared for the world.</h1>
-            <p>Spices, farm produce, handicrafts, biodegradable ware and packaging, sourced and shipped for importers and wholesalers.</p>
+            <h1>Indian excellence, connecting <span className="nowrap">the globe.</span></h1>
+            <p>Packaging goods, spices, agriculture products, biodegradable products and handicrafts, sourced and shipped for importers and wholesalers.</p>
             <div className="actions"><Btn to="/products" kind="btn-gold">Explore products</Btn><Btn to="/contact" kind="btn-line">Talk to our export desk</Btn></div>
           </div>
-          <p className="hero-second">From the maker’s hand to your port.</p>
+          <p className="hero-second">Born from Roots. Built for the World.</p>
           <nav className="hero-lines" aria-label="Product lines">
-            <h2>Five lines, one order.</h2>
+            <h2>Five categories. One destination.</h2>
             {categories.map((c, i) => (
               <Link key={c.id} to={`/products?line=${c.id}`} onPointerEnter={() => { hover.current = i }} onPointerLeave={() => { hover.current = -1 }}
                 style={{ '--x': SLOTS.wide[i][0], '--y': SLOTS.wide[i][1], '--mx': SLOTS.narrow[i][0], '--my': SLOTS.narrow[i][1] }}>
@@ -100,7 +100,7 @@ export default function Home() {
 
         <section className="lines">
           <div className="track">
-            <div className="intro"><h2>Five product lines, one export partner</h2><p>Combine lines in one order and deal with one team from quotation to port.</p></div>
+            <div className="intro"><h2>Five product lines, one export partner</h2><p>One order, one team, handling everything from quotation to delivery.</p></div>
             {categories.map((c) => (
               <Link key={c.id} to={`/products?line=${c.id}`} className="slide">
                 <img src={img(c.image)} alt="" decoding="async" />
@@ -111,11 +111,11 @@ export default function Home() {
         </section>
 
         <div className="marquee" aria-hidden="true">
-          {[names.slice(0, 9), names.slice(9)].map((row, i) => <div key={i}>{[...row, ...row].map((n, k) => <span key={k}>{n}</span>)}</div>)}
+          {[names.slice(0, Math.ceil(names.length / 2)), names.slice(Math.ceil(names.length / 2))].map((row, i) => <div key={i}>{[...row, ...row].map((n, k) => <span key={k}>{n}</span>)}</div>)}
         </div>
 
         <section className="section showcase">
-          <div className="wrap"><h2>Buyers ask for these first</h2><p>Open a panel to see the minimum order and send an enquiry.</p></div>
+          <div className="wrap"><h2>Buyers ask for these first</h2><p>Open a panel to explore details and send an enquiry.</p></div>
           <Showcase />
         </section>
 

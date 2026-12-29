@@ -47,7 +47,7 @@ export default function Header() {
   return (
     <header className={`kv-chrome header${solid ? ' solid' : ''}${open ? ' open' : ''}`}>
       <div className="bar">
-        <Link to="/" aria-label="Ketharti Venture, home"><Brand /></Link>
+        <Link to="/" aria-label="Ketharti Ventures Pvt. Ltd., home"><Brand /></Link>
         <nav className="inline" ref={menu} onMouseOver={(e) => { const a = e.target.closest('a'); if (a && !a.closest('.mega')) glide(a) }} onMouseLeave={() => glide()}>
           <i className="ink" ref={ink} />
           {links.map(([to, label]) => to === '/products' ? (

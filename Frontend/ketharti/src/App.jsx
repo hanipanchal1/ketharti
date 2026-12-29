@@ -1,6 +1,7 @@
 import { Outlet, Route, Routes } from "react-router-dom";
 import '@fontsource/marcellus/latin-400.css'
 import '@fontsource-variable/hanken-grotesk/wght.css'
+import '@fontsource/poppins/700.css'
 import 'lenis/dist/lenis.css'
 import './kv-chrome.css'
 import SmoothScroll from './components/SmoothScroll.jsx'

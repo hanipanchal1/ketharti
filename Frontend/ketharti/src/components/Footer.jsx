@@ -4,8 +4,10 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { company, categories } from '../data/site.js'
 import { calm } from '../fx.js'
-import Wordmark from './Wordmark.jsx'
 import { Brand } from './Mark.jsx'
+import Wordmark from './Wordmark.jsx'
+import FooterMark from './FooterMark.jsx'
+import SocialLinks from './SocialLinks.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,6 +20,10 @@ export default function Footer() {
       gsap.from('.footer-word span', {
         yPercent: 35, opacity: 0, stagger: .045, duration: .75, ease: 'power3.out', clearProps: 'transform,opacity',
         scrollTrigger: { trigger: '.footer-word', start: 'top 95%', once: true },
+      })
+      gsap.from('.footer-emblem', {
+        y: 24, opacity: 0, duration: .8, ease: 'power3.out', clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '.footer-emblem', start: 'top 95%', once: true },
       })
     }, footRef)
     return () => ctx.revert()
@@ -38,8 +44,8 @@ export default function Footer() {
       </div>
       <div className="wrap footer-cols">
         <div>
-          <Brand />
-          <p>Exporters of Indian goods, from packing material to farm produce.</p>
+          <Link to="/" className="footer-brand-link" aria-label={`${company.name}, home`}><Brand /></Link>
+          <p>Born from Roots. Built for the World.</p>
         </div>
         <div>
           <h3>Products</h3>
@@ -57,11 +63,15 @@ export default function Footer() {
           <a href={`mailto:${company.email}`}>{company.email}</a>
           <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a>
           <address>{company.address.map((l) => <span key={l}>{l}</span>)}</address>
+          <SocialLinks variant="icons" heading="Follow us" />
         </div>
       </div>
-      <Wordmark />
+      <div className="wrap footer-emblem">
+        <FooterMark />
+        <Wordmark />
+      </div>
       <div className="wrap footer-base">
-        <span>© {new Date().getFullYear()} {company.name}. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {company.name} All rights reserved.</span>
         <span className="footer-credit">
           Crafted by{' '}
           <a href="https://www.kharsan.com/" target="_blank" rel="noopener noreferrer">

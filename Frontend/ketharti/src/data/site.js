@@ -1,64 +1,76 @@
 // All editable content lives here.
 export const company = {
-  name: 'Ketharti Venture',
+  name: 'Ketharti Ventures Pvt. Ltd.',
   email: 'info@kethartiventures.com',
   phone: '+91 99981 30623',
   whatsapp: '919998130623',
-  address: ['At Sedrasan, Palanpur', 'Gujarat 385520', 'India'],
+  address: ['At Sedrasan, Palanpur, B.K', 'Gujarat 385520', 'India'],
   hours: 'Monday to Saturday, 10:00 to 18:30 IST',
+  // TODO: add real Instagram and LinkedIn profile URLs when ready.
+  social: {
+    whatsapp: 'https://wa.me/919998130623',
+    instagram: '',
+    linkedin: '',
+  },
 }
 
 // Images: files in public/img. To use a real photo, drop it there and change the name.
-export const img = (name) => window.__IMG?.[name] ?? `${import.meta.env.BASE_URL}img/${name}.jpg?v=4`
+export const img = (name) => window.__IMG?.[name] ?? `${import.meta.env.BASE_URL}img/${name}.jpg?v=6`
 
 // Order matters: each category lights one arm of the logo mark.
 export const categories = [
   {
     id: 'packaging', name: 'Packaging material', short: 'Packaging', image: 'jute',
-    summary: 'Jute, corrugated and cotton packing that protects goods over long sea routes.',
+    summary: 'Jute sacks, corrugated rolls and boxes, laminated rolls and flexible pouches for export.',
     products: [
-      { name: 'Jute sacks and bags', image: 'jute', detail: 'Plain or printed hessian for produce, coffee and retail.', pack: 'Bales of 500', moq: '5,000 pieces' },
-      { name: 'Corrugated rolls', image: 'corrugated', detail: 'Two-ply flute rolls for wrapping and void protection.', pack: 'Wrapped rolls', moq: '1 x 20 ft container' },
-      { name: 'Cotton pouches', image: 'cotton', detail: 'Drawstring pouches in natural or bleached cotton.', pack: 'Cartons of 1,000', moq: '3,000 pieces' },
+      { name: 'Jute sacks and bags', image: 'jute', detail: 'Plain or printed hessian for produce, coffee and retail.' },
+      { name: 'Corrugated rolls and boxes', image: 'corrugated', detail: 'Two-ply flute rolls and kraft shipping boxes for wrapping, packing and void protection.' },
+      { name: 'Laminated rolls', image: 'laminated-rolls', detail: 'Multi-layer barrier film rolls for automated food, spice and retail packaging lines.' },
+      { name: 'Flexible pouches', image: 'flexible-pouches', detail: 'Stand-up, zipper and barrier pouches in kraft, matte and foil finishes, plain or custom-printed.' },
+    ],
+  },
+  {
+    id: 'spices', name: 'Spices and vegetables', short: 'Spices', image: 'chilli',
+    summary: 'Whole and ground spices, blended masalas, fresh onions and dehydrated powders, cleaned and packed for export.',
+    products: [
+      { name: 'Turmeric powder', image: 'turmeric', detail: 'Finely ground, with curcumin level stated per lot.' },
+      { name: 'Red chilli powder', image: 'chilli', detail: 'Mild to hot grades, matched to your sample.' },
+      { name: 'Cumin seed', image: 'cumin', detail: 'Machine-cleaned whole seed from Gujarat growing belts.' },
+      { name: 'Green cardamom', image: 'cardamom', detail: 'Graded by pod size and colour.' },
+      { name: 'Blended masalas', image: 'masala', detail: 'Custom and classic Indian spice blends, freshly milled and sealed for aroma.' },
+      { name: 'Onion', image: 'onion', detail: 'Fresh export-grade red onions, cured, sorted and graded by bulb size.' },
+      { name: 'Onion powder', image: 'onion-powder', detail: 'Dehydrated red or white onion milled to fine mesh for food manufacturing.' },
+      { name: 'Garlic powder', image: 'garlic-powder', detail: 'Clean, free-flowing dehydrated garlic powder with strong natural aroma.' },
+    ],
+  },
+  {
+    id: 'agriculture', name: 'Agriculture products', short: 'Agriculture', image: 'wheat',
+    summary: 'Grains, pulses, millets and oilseeds sourced at harvest and packed to order.',
+    products: [
+      { name: 'Wheat', image: 'wheat', detail: 'Milling wheat, cleaned and moisture-checked.' },
+      { name: 'Rice', image: 'rice', detail: 'Long-grain basmati and non-basmati varieties.' },
+      { name: 'Chickpeas', image: 'chickpea', detail: 'Kabuli and desi types, sized by count.' },
+      { name: 'Groundnuts', image: 'groundnut', detail: 'Java and bold kernels, hand-picked and selected.' },
+      { name: 'Pulses', image: 'pulses', detail: 'Cleaned and sorted Indian lentils including toor, moong, masoor and chana dal.' },
+      { name: 'Millet', image: 'millet', detail: 'Export-grade pearl millet (bajra) and whole grain millets, machine-cleaned.' },
+      { name: 'Maize', image: 'maize', detail: 'Dried yellow maize kernels suited for food, milling and feed applications.' },
+    ],
+  },
+  {
+    id: 'biodegradable', name: 'Biodegradable products', short: 'Biodegradable', image: 'areca',
+    summary: 'Areca leaf tableware and plant-based compostable bags made for everyday commercial use.',
+    products: [
+      { name: 'Areca leaf plates', image: 'areca', detail: 'Pressed from fallen palm sheaths, round and square.' },
+      { name: 'Compostable bags', image: 'compostable', detail: 'Plant-starch biodegradable carry bags and mailers, plain or custom-printed.' },
     ],
   },
   {
     id: 'handicraft', name: 'Handicraft products', short: 'Handicraft', image: 'basket',
     summary: 'Woven, printed and beaten by hand in workshops across India.',
     products: [
-      { name: 'Coiled grass baskets', image: 'basket', detail: 'Storage and table baskets with dyed band patterns.', pack: 'Nested in cartons', moq: '500 pieces' },
-      { name: 'Block-printed textiles', image: 'blockprint', detail: 'Hand-stamped cotton by the metre or as table linen.', pack: 'Rolled, poly-lined', moq: '1,000 metres' },
-      { name: 'Hammered brassware', image: 'brass', detail: 'Bowls, trays and vessels with a hand-beaten finish.', pack: 'Individually boxed', moq: '300 pieces' },
-    ],
-  },
-  {
-    id: 'biodegradable', name: 'Biodegradable products', short: 'Biodegradable', image: 'bamboo',
-    summary: 'Tableware and everyday items made from leaf, bamboo and plant fibre.',
-    products: [
-      { name: 'Areca leaf plates', image: 'areca', detail: 'Pressed from fallen palm sheaths, round and square.', pack: 'Shrink packs of 25', moq: '20,000 pieces' },
-      { name: 'Bamboo straws', image: 'bamboo', detail: 'Cut, cleaned and cured straws in set lengths.', pack: 'Boxes of 100', moq: '10,000 pieces' },
-      { name: 'Cotton carry bags', image: 'cotton', detail: 'Reusable shopping bags, printed to order.', pack: 'Cartons of 250', moq: '3,000 pieces' },
-    ],
-  },
-  {
-    id: 'spices', name: 'Spices and foods', short: 'Spices', image: 'chilli',
-    summary: 'Whole and ground spices, cleaned, graded and sealed for freshness.',
-    products: [
-      { name: 'Turmeric powder', image: 'turmeric', detail: 'Finely ground, with curcumin level stated per lot.', pack: '25 kg lined bags', moq: '1 tonne' },
-      { name: 'Red chilli powder', image: 'chilli', detail: 'Mild to hot grades, matched to your sample.', pack: '25 kg lined bags', moq: '1 tonne' },
-      { name: 'Cumin seed', image: 'cumin', detail: 'Machine-cleaned whole seed from Gujarat growing belts.', pack: '25 or 50 kg bags', moq: '1 tonne' },
-      { name: 'Black pepper', image: 'pepper', detail: 'Whole berries sorted by size and density.', pack: '25 or 50 kg bags', moq: '1 tonne' },
-      { name: 'Green cardamom', image: 'cardamom', detail: 'Graded by pod size and colour.', pack: '5 kg vacuum packs', moq: '200 kg' },
-    ],
-  },
-  {
-    id: 'agriculture', name: 'Agriculture products', short: 'Agriculture', image: 'wheat',
-    summary: 'Grains, pulses and oilseeds sourced at harvest and packed to order.',
-    products: [
-      { name: 'Wheat', image: 'wheat', detail: 'Milling wheat, cleaned and moisture-checked.', pack: '50 kg bags or bulk', moq: '1 x 20 ft container' },
-      { name: 'Rice', image: 'rice', detail: 'Long-grain basmati and non-basmati varieties.', pack: '5 to 50 kg bags', moq: '1 x 20 ft container' },
-      { name: 'Chickpeas', image: 'chickpea', detail: 'Kabuli and desi types, sized by count.', pack: '25 or 50 kg bags', moq: '5 tonnes' },
-      { name: 'Groundnuts', image: 'groundnut', detail: 'Java and bold kernels, hand-picked and selected.', pack: '25 or 50 kg bags', moq: '5 tonnes' },
+      { name: 'Coiled grass baskets', image: 'basket', detail: 'Storage and table baskets with dyed band patterns.' },
+      { name: 'Block-printed textiles', image: 'blockprint', detail: 'Hand-stamped cotton by the metre or as table linen.' },
+      { name: 'Hammered brassware', image: 'brass', detail: 'Bowls, trays and vessels with a hand-beaten finish.' },
     ],
   },
 ]
