@@ -43,7 +43,7 @@ const App = () => {
           <Route path="/creatificate" element={<Creatificate />} />
           <Route path="/certificates" element={<Creatificate />} />
           <Route path='/blog' element={<Blog/>}/>
-          <Route path="/blog/detail/:id" element={<DetailBlog />} />
+          <Route path="/blog/detail/:slug" element={<DetailBlog />} />
           <Route path="/blog/detail" element={<DetailBlog />} />
         </Route>
 
